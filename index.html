@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahil Bagchi | Public Policy & Strategy Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0C2340;
+      --navy2:  #0e2c50;
+      --red:    #C8102E;
+      --red2:   #a50d27;
+      --black:  #101418;
+      --dark:   #161c24;
+      --mid:    #1e2832;
+      --card:   #1a2230;
+      --border: #263040;
+      --light:  #f4f6f9;
+      --white:  #ffffff;
+      --text:   #cdd6e0;
+      --muted:  #7a8ea0;
+      --gold:   #c8a84b;
+      --font-head: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    section { position: relative; }
+
+    /* ─── Scrollbar ─────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ─── Navigation ────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(10, 18, 28, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.5);
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: color 0.2s;
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--red);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 0.4rem 1.1rem;
+      border-radius: 2px;
+      font-size: 0.78rem !important;
+      letter-spacing: 0.1em !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--red2) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 80px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #060d18 0%, #0c1e35 40%, #0a1428 70%, #12070e 100%);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 40%, rgba(200,16,46,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 80% at 20% 60%, rgba(12,35,64,0.7) 0%, transparent 70%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 36px; height: 2px; background: var(--red);
+    }
+    .hero-name {
+      font-family: var(--font-head);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .hero-name .accent { color: var(--red); }
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+    }
+    .hero-title strong { color: var(--text); font-weight: 500; }
+    .hero-summary {
+      max-width: 620px;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+      border-left: 3px solid var(--red);
+      padding-left: 1.25rem;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
+      border: 1px solid;
+    }
+    .badge-red { border-color: var(--red); color: var(--red); }
+    .badge-blue { border-color: #3d7ab5; color: #3d7ab5; }
+    .badge-gold { border-color: var(--gold); color: var(--gold); }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--red);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--red2); transform: translateY(-2px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--red); color: var(--white); transform: translateY(-2px); }
+    .hero-stats {
+      position: absolute; right: 5%; bottom: 12%;
+      display: flex; flex-direction: column; gap: 1.5rem;
+      z-index: 2;
+    }
+    .stat-item { text-align: right; }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.8rem; font-weight: 900;
+      color: var(--white); line-height: 1;
+    }
+    .stat-num span { color: var(--red); }
+    .stat-label {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 5%;
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); z-index: 2;
+    }
+    .scroll-line {
+      width: 40px; height: 1px;
+      background: linear-gradient(90deg, var(--red), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100% { opacity:0.4 } 50% { opacity:1 } }
+
+    /* ─── Section Shell ─────────────────────────────────────── */
+    .section-wrap { padding: 100px 5%; }
+    .section-head { margin-bottom: 4rem; }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .section-eyebrow::before {
+      content: ''; display: block;
+      width: 28px; height: 2px; background: var(--red);
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--white);
+      line-height: 1.15;
+    }
+    .section-title em { color: var(--red); font-style: normal; }
+    .section-sub {
+      margin-top: 0.75rem;
+      font-size: 1rem; color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* ─── About ─────────────────────────────────────────────── */
+    #about { background: var(--dark); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--text); margin-bottom: 1.25rem; line-height: 1.85; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .highlight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      padding: 1.5rem;
+      border-radius: 2px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .highlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(200,16,46,0.15);
+    }
+    .highlight-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .highlight-title {
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 0.4rem;
+    }
+    .highlight-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .clearance-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(200,16,46,0.1);
+      border: 1px solid rgba(200,16,46,0.3);
+      color: #ff4d6d;
+      padding: 0.5rem 1rem;
+      border-radius: 2px;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-top: 1.5rem;
+    }
+    .clearance-badge::before { content: '🔐'; }
+
+    /* ─── Projects ──────────────────────────────────────────── */
+    #projects { background: var(--black); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      cursor: default;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.5);
+      border-color: var(--red);
+    }
+    .project-header {
+      padding: 1.5rem 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem;
+    }
+    .project-org {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 0.4rem;
+    }
+    .project-name {
+      font-family: var(--font-head);
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--white); line-height: 1.25;
+    }
+    .project-year {
+      font-size: 0.72rem; color: var(--muted);
+      font-weight: 600; white-space: nowrap;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+    }
+    .project-body { padding: 1.25rem 1.5rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .project-desc { font-size: 0.88rem; color: var(--text); line-height: 1.75; flex: 1; }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-top: 1.25rem;
+    }
+    .tag {
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .project-impact {
+      margin-top: 1rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .impact-label {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.25rem;
+    }
+    /* Featured project */
+    .project-card.featured {
+      grid-column: span 2;
+      border-color: rgba(200,16,46,0.4);
+      background: linear-gradient(135deg, var(--card) 0%, #1e1424 100%);
+    }
+    .project-card.featured:hover { border-color: var(--red); }
+    .project-card.featured .project-header { flex-direction: column; }
+    .project-card.featured .project-name { font-size: 1.4rem; }
+    .project-card.featured .project-desc { font-size: 0.92rem; }
+    .featured-label {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .featured-label::before { content: '★'; }
+
+    /* ─── Skills ────────────────────────────────────────────── */
+    #skills { background: var(--dark); }
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .skills-aside { position: sticky; top: 100px; }
+    .skills-aside p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+    .skills-aside .lang-list {
+      margin-top: 1.5rem;
+    }
+    .lang-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-name { font-size: 0.88rem; color: var(--white); font-weight: 500; }
+    .lang-level {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--red);
+    }
+    .skills-grid {
+      display: flex; flex-direction: column; gap: 2.5rem;
+    }
+    .skill-group {}
+    .skill-group-title {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .skill-group-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+    .skill-pills {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+    }
+    .skill-pill {
+      font-size: 0.8rem; font-weight: 500;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text);
+      background: var(--card);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .skill-pill:hover {
+      border-color: var(--red);
+      color: var(--white);
+      background: rgba(200,16,46,0.08);
+    }
+
+    /* ─── Quotes ────────────────────────────────────────────── */
+    #quotes {
+      background: var(--navy);
+      padding: 100px 5%;
+    }
+    .quotes-inner { max-width: 1200px; margin: 0 auto; }
+    .quotes-head { margin-bottom: 3.5rem; }
+    .quotes-head .section-eyebrow { color: #6fa3d8; }
+    .quotes-head .section-eyebrow::before { background: #6fa3d8; }
+    .quotes-carousel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .quote-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 2px;
+      padding: 2rem;
+      position: relative;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .quote-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.07);
+    }
+    .quote-mark {
+      font-family: var(--font-head);
+      font-size: 4rem; line-height: 1;
+      color: var(--red); opacity: 0.6;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .quote-text {
+      font-family: var(--font-head);
+      font-size: 1.05rem; font-style: italic;
+      color: var(--white); line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .quote-source {
+      display: flex; flex-direction: column;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1rem;
+    }
+    .quote-author { font-size: 0.85rem; font-weight: 700; color: var(--white); }
+    .quote-context { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+    .quote-tag {
+      position: absolute; top: 1rem; right: 1rem;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* ─── Experience Timeline ───────────────────────────────── */
+    #experience { background: var(--black); }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--red) 0%, var(--navy) 100%);
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 2.5rem;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: -2.05rem; top: 6px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid var(--black);
+      box-shadow: 0 0 0 2px var(--red);
+      transition: box-shadow 0.3s;
+    }
+    .timeline-item:hover .timeline-dot {
+      box-shadow: 0 0 0 4px rgba(200,16,46,0.3);
+    }
+    .timeline-period {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 0.3rem;
+    }
+    .timeline-role {
+      font-family: var(--font-head);
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--white); margin-bottom: 0.2rem;
+    }
+    .timeline-org {
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--muted); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .timeline-org .location {
+      font-size: 0.78rem; color: var(--border);
+    }
+    .timeline-bullets {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .timeline-bullets li {
+      font-size: 0.9rem; color: var(--text);
+      line-height: 1.7; padding-left: 1.25rem;
+      position: relative;
+    }
+    .timeline-bullets li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--red); font-size: 0.8rem;
+    }
+
+    /* ─── Education ─────────────────────────────────────────── */
+    #education { background: var(--dark); }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      padding: 2.5rem;
+      border-radius: 2px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+    .edu-school {
+      font-family: var(--font-head);
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--white); margin-bottom: 0.25rem;
+    }
+    .edu-degree { font-size: 0.95rem; color: var(--text); margin-bottom: 1rem; }
+    .edu-skills {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .edu-skill {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.65rem;
+      border-radius: 2px;
+      background: rgba(12,35,64,0.6);
+      border: 1px solid rgba(12,35,64,1);
+      color: #6fa3d8;
+    }
+    .edu-period {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--muted); text-align: right;
+      white-space: nowrap;
+    }
+    .edu-honors {
+      margin-top: 1rem;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .honor-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.7rem;
+      border-radius: 2px;
+      background: rgba(200,165,75,0.1);
+      border: 1px solid rgba(200,165,75,0.3);
+      color: var(--gold);
+    }
+    .activities {
+      margin-top: 2.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .activity-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      border-radius: 2px;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .activity-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .activity-name { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+    .activity-role { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    /* ─── Contact ───────────────────────────────────────────── */
+    #contact {
+      background: linear-gradient(135deg, #080d14 0%, var(--navy) 50%, #12070e 100%);
+      padding: 100px 5%;
+      text-align: center;
+    }
+    .contact-inner { max-width: 700px; margin: 0 auto; }
+    .contact-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .contact-title em { color: var(--red); font-style: normal; }
+    .contact-sub { font-size: 1rem; color: var(--muted); margin-bottom: 3rem; }
+    .contact-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 1.5rem;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .contact-link:hover { border-color: var(--red); color: var(--white); background: rgba(200,16,46,0.08); }
+    .contact-link svg { width: 16px; height: 16px; }
+    .contact-available {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.78rem; color: #4ade80;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 700;
+    }
+    .contact-available::before {
+      content: '';
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4ade80;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(74,222,128,0.4); }
+      50% { opacity:0.8; box-shadow:0 0 0 6px rgba(74,222,128,0); }
+    }
+
+    /* ─── Footer ────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 2rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.78rem; color: var(--muted);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--red); }
+
+    /* ─── Animations ────────────────────────────────────────── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── Responsive ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-aside { position: static; }
+      .hero-stats { position: static; margin-top: 3rem; flex-direction: row; flex-wrap: wrap; }
+      .stat-item { text-align: left; }
+      .project-card.featured { grid-column: span 1; }
+      .edu-card { grid-template-columns: 1fr; }
+      .edu-period { text-align: left; }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-cta { flex-direction: column; }
+      .contact-links { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Navigation ──────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-logo">Rahil <span>Bagchi</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── Hero ─────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Policy · Strategy · Consulting</div>
+    <h1 class="hero-name">Rahil<br><span class="accent">Bagchi</span></h1>
+    <p class="hero-title">
+      <strong>Federal Consultant & Public Policy Strategist</strong> &nbsp;|&nbsp; Washington, D.C.
+    </p>
+    <p class="hero-summary">
+      Project manager and consultant with experience spanning federal government, corporate strategy, and legislative affairs. Proven ability to lead cross-functional teams, coordinate government compliance initiatives, and drive policy outcomes at the local, state, and federal level.
+    </p>
+    <div class="hero-badges">
+      <span class="badge badge-red">🔐 U.S. Secret Clearance</span>
+      <span class="badge badge-blue">IBM Federal Consulting</span>
+      <span class="badge badge-gold">U of M — Go Blue!</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Projects ↓</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">3<span>+</span></div>
+      <div class="stat-label">Years at IBM Federal</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">300<span>+</span></div>
+      <div class="stat-label">Users Served (FDA)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">13</div>
+      <div class="stat-label">Air Force Bases Audited</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ─── About ────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <div class="section-head">
+          <div class="section-eyebrow">Who I Am</div>
+          <h2 class="section-title">Bridging Policy,<br><em>Strategy</em> & Execution</h2>
+        </div>
+        <p>I am a Washington, D.C.–based consultant with deep roots in federal project management, government affairs, and public policy research. My career has taken me from the floors of Congress to the federal contracting offices of IBM — giving me a rare, end-to-end perspective on how policy decisions are made and how organizations navigate regulatory environments.</p>
+        <p>At IBM, I led compliance and project management initiatives for U.S. federal agencies including the Army, Air Force, and FDA — working in complex, ambiguous environments where precision and stakeholder alignment were non-negotiable. Before IBM, I served as a legislative intern for Congresswoman Nita M. Lowey on the House Committee on Appropriations and as a government affairs intern at Magna International, where I advocated on automotive trade policy during NAFTA renegotiations.</p>
+        <p>I am a University of Michigan alumnus, where I was recognized six times with University Honors and named a James B. Angell Scholar — the highest honor for academic achievement at the university.</p>
+        <div class="clearance-badge">U.S. Federal Secret Clearance — Active</div>
+      </div>
+      <div class="about-highlights fade-in fade-in-delay-2">
+        <div class="highlight-card">
+          <div class="highlight-icon">🏛️</div>
+          <div class="highlight-title">Government Affairs</div>
+          <div class="highlight-desc">Legislative research, constituent communications, and policy drafting at the federal and state levels.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">📊</div>
+          <div class="highlight-title">Project Management</div>
+          <div class="highlight-desc">Led cross-functional federal project teams with compliance requirements and executive deliverables.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">⚖️</div>
+          <div class="highlight-title">Regulatory Affairs</div>
+          <div class="highlight-desc">FOIA, government investigations, tax compliance, and regulatory alignment across federal clients.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon">🔗</div>
+          <div class="highlight-title">Stakeholder Strategy</div>
+          <div class="highlight-desc">Engaging legislators, executives, and agency leads to move agendas forward in high-stakes settings.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Projects ──────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-head fade-in">
+      <div class="section-eyebrow">Selected Work</div>
+      <h2 class="section-title">Key <em>Projects</em> & Engagements</h2>
+      <p class="section-sub">A cross-section of high-impact initiatives across federal, legislative, and corporate environments.</p>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Featured -->
+      <div class="project-card featured fade-in">
+        <div class="project-header">
+          <div>
+            <div class="project-org">IBM Federal &nbsp;·&nbsp; U.S. Army</div>
+            <div class="project-name">Army Project Management & Compliance Operations</div>
+          </div>
+          <span class="featured-label">Featured</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Embedded within the U.S. Army's Project Management Team as an IBM Federal Consultant, overseeing the lifecycle of sensitive government materials and ensuring all project deliverables met strict regulatory requirements ahead of critical May deadlines. Implemented digital repositories and weekly correspondence cadences that measurably improved response times and compliance scores. Developed and maintained documentation systems for highly sensitive information in a classified environment.</p>
+          <div class="project-tags">
+            <span class="tag">Federal Project Management</span>
+            <span class="tag">Compliance</span>
+            <span class="tag">Government Procurement</span>
+            <span class="tag">Sensitive Materials</span>
+            <span class="tag">Digital Repositories</span>
+          </div>
+          <div class="project-impact">
+            <div class="impact-label">Key Outcome</div>
+            Improved compliance scores and response times through systematic weekly correspondence and secure information management protocols.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in fade-in-delay-1">
+        <div class="project-header">
+          <div>
+            <div class="project-org">IBM Federal &nbsp;·&nbsp; FDA</div>
+            <div class="project-name">FDA Digital Transformation Initiative</div>
+          </div>
+          <span class="project-year">2021–2022</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Designed and launched an electronic customer service resource center for the FDA's Center for Tobacco Products, streamlining process workflows for over 300 federal workers. The project's success led to a contract extension — a direct reflection of improved cross-functional efficiency and user satisfaction.</p>
+          <div class="project-tags">
+            <span class="tag">Process Redesign</span>
+            <span class="tag">SaaS</span>
+            <span class="tag">FDA</span>
+            <span class="tag">Stakeholder Engagement</span>
+          </div>
+          <div class="project-impact">
+            <div class="impact-label">Key Outcome</div>
+            Contract extended due to demonstrated efficiency gains across 300+ users.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in fade-in-delay-2">
+        <div class="project-header">
+          <div>
+            <div class="project-org">IBM Federal &nbsp;·&nbsp; U.S. Air Force</div>
+            <div class="project-name">Air Force Tax Compliance Audit</div>
+          </div>
+          <span class="project-year">2022–2024</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Led a comprehensive tax compliance audit for the U.S. Air Force Civil Engineering Center, reviewing and organizing 100+ tax documents across 13 Air Force bases nationwide. The work ensured fiscal-year compliance and mitigated the risk of federal investigation, providing the organization with a clean regulatory posture ahead of audits.</p>
+          <div class="project-tags">
+            <span class="tag">Tax Compliance</span>
+            <span class="tag">Regulatory Risk</span>
+            <span class="tag">Document Management</span>
+            <span class="tag">Multi-Site</span>
+          </div>
+          <div class="project-impact">
+            <div class="impact-label">Key Outcome</div>
+            100+ documents audited across 13 bases; zero federal compliance violations flagged.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in fade-in-delay-1">
+        <div class="project-header">
+          <div>
+            <div class="project-org">IBM &nbsp;·&nbsp; Enterprise Strategy</div>
+            <div class="project-name">Executive Branch Strategy Proposals</div>
+          </div>
+          <span class="project-year">2022–2024</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Collaborated with IBM's internal Enterprise Strategy team to develop and assess regulatory request proposals pitched directly to the executive branch. Ensured alignment with evolving government inquiries and authored AI and Agile-focused insights distributed via a monthly company-wide newsletter reaching IBM's federal practice members.</p>
+          <div class="project-tags">
+            <span class="tag">Enterprise Strategy</span>
+            <span class="tag">Agile</span>
+            <span class="tag">AI Policy</span>
+            <span class="tag">Internal Comms</span>
+          </div>
+          <div class="project-impact">
+            <div class="impact-label">Key Outcome</div>
+            Monthly newsletter distributed company-wide; proposals aligned to executive branch regulatory priorities.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in fade-in-delay-2">
+        <div class="project-header">
+          <div>
+            <div class="project-org">U.S. House of Representatives</div>
+            <div class="project-name">Congressional Appropriations Research</div>
+          </div>
+          <span class="project-year">2019</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Supported Congresswoman Nita M. Lowey and the House Committee on Appropriations — the most powerful spending committee in Congress. Drafted legislative memos and summaries that compressed deliberation timelines, handled constituent correspondence on national appropriations matters, and communicated the committee's legislative agenda to stakeholders in New York and beyond.</p>
+          <div class="project-tags">
+            <span class="tag">Legislative Affairs</span>
+            <span class="tag">Appropriations</span>
+            <span class="tag">Policy Research</span>
+            <span class="tag">Memo Writing</span>
+          </div>
+          <div class="project-impact">
+            <div class="impact-label">Key Outcome</div>
+            Legislative memos adopted to reduce deliberation time; constituent inquiries resolved across NY district.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in fade-in-delay-3">
+        <div class="project-header">
+          <div>
+            <div class="project-org">Magna International</div>
+            <div class="project-name">NAFTA Auto Industry Policy Advocacy</div>
+          </div>
+          <span class="project-year">2018</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">As a Government Affairs Intern at Magna's Troy, MI headquarters, engaged weekly with Detroit's leading automotive executives during active NAFTA renegotiations. Drafted advocacy letters to public officials at federal, state, and local levels, and contributed to job incentive policy discussions covering professionals in 10+ states.</p>
+          <div class="project-tags">
+            <span class="tag">Government Affairs</span>
+            <span class="tag">NAFTA</span>
+            <span class="tag">Auto Industry</span>
+            <span class="tag">Policy Advocacy</span>
+          </div>
+          <div class="project-impact">
+            <div class="impact-label">Key Outcome</div>
+            Strengthened Magna's state-level advocacy posture and contributed to business-friendly policy discussions in 10+ states.
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in fade-in-delay-1">
+        <div class="project-header">
+          <div>
+            <div class="project-org">University of Michigan</div>
+            <div class="project-name">World Bank & Cybersecurity Research</div>
+          </div>
+          <span class="project-year">2018–2020</span>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">Conducted multi-year academic research spanning three major domains: (1) World Bank fund utilization for public services in the Caucasus; (2) archival analysis of violence between major parties in the Middle East since the late 2000s; and (3) assessment of cyber capabilities among European and African nations, with a focus on non-governmental cybersecurity entities.</p>
+          <div class="project-tags">
+            <span class="tag">Policy Research</span>
+            <span class="tag">World Bank</span>
+            <span class="tag">Cybersecurity</span>
+            <span class="tag">International Affairs</span>
+          </div>
+          <div class="project-impact">
+            <div class="impact-label">Key Outcome</div>
+            Multi-year research informing academic publications and policy analysis across three global issue areas.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /projects-grid -->
+  </div>
+</section>
+
+<!-- ─── Quotes ────────────────────────────────────────────────── -->
+<section id="quotes">
+  <div class="quotes-inner">
+    <div class="quotes-head fade-in">
+      <div class="section-eyebrow">Perspectives That Shape My Work</div>
+      <h2 class="section-title" style="color:var(--white)">Words That <em>Drive</em> Me</h2>
+    </div>
+    <div class="quotes-carousel">
+
+      <div class="quote-card fade-in">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">The Team, The Team, The Team. No man is more important than The Team. No coach is more important than The Team.</p>
+        <div class="quote-source">
+          <span class="quote-author">Bo Schembechler</span>
+          <span class="quote-context">Head Football Coach, University of Michigan · 1983</span>
+        </div>
+        <span class="quote-tag">Leadership</span>
+      </div>
+
+      <div class="quote-card fade-in fade-in-delay-1">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Good design is good business. A computer can be as important to a company's identity as any other element of its communication program.</p>
+        <div class="quote-source">
+          <span class="quote-author">Thomas J. Watson Jr.</span>
+          <span class="quote-context">CEO, IBM · Architect of the modern corporation</span>
+        </div>
+        <span class="quote-tag">Strategy</span>
+      </div>
+
+      <div class="quote-card fade-in fade-in-delay-2">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">You don't just get things done in the world — you build the relationships, the trust, and the institutions that allow things to get done.</p>
+        <div class="quote-source">
+          <span class="quote-author">In the Tradition of</span>
+          <span class="quote-context">Congresswoman Nita M. Lowey · House Appropriations Committee Chair</span>
+        </div>
+        <span class="quote-tag">Public Service</span>
+      </div>
+
+      <div class="quote-card fade-in fade-in-delay-3">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Whatever you are, be a good one. Excellence is not a destination but a continuous journey that never ends.</p>
+        <div class="quote-source">
+          <span class="quote-author">Abraham Lincoln</span>
+          <span class="quote-context">16th President of the United States</span>
+        </div>
+        <span class="quote-tag">Excellence</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── Experience Timeline ───────────────────────────────────── -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="section-head fade-in">
+      <div class="section-eyebrow">Career History</div>
+      <h2 class="section-title">Professional <em>Experience</em></h2>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2022 – 2024</div>
+        <div class="timeline-role">Federal Business Transformation Consultant</div>
+        <div class="timeline-org">IBM &nbsp;<span class="location">· Washington, D.C.</span></div>
+        <ul class="timeline-bullets">
+          <li>Drove tasks as part of the U.S. Army's Project Management Team, ensuring compliance for sensitive government materials and aligning deliverables with regulatory requirements.</li>
+          <li>Audited 100+ tax documents across 13 Air Force bases for the U.S. Air Force Civil Engineering Center, ensuring fiscal-year tax compliance.</li>
+          <li>Collaborated on IBM Enterprise Strategy proposals pitched to the executive branch; tracked and implemented evolving regulatory requests.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-in fade-in-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2021 – 2022</div>
+        <div class="timeline-role">Federal Business Transformation Associate Consultant</div>
+        <div class="timeline-org">IBM &nbsp;<span class="location">· Washington, D.C.</span></div>
+        <ul class="timeline-bullets">
+          <li>Developed an electronic resource center for 300+ FDA Center for Tobacco Products staff, streamlining workflows and extending the client contract through measurable efficiency gains.</li>
+          <li>Facilitated internal communications across IBM Federal teams, identifying cross-team best practices to accelerate multi-contract deliverables.</li>
+          <li>Published a monthly AI and Agile newsletter for the IBM Enterprise Strategy Team, reaching the broader federal practice.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-in fade-in-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2019</div>
+        <div class="timeline-role">Legislative Intern — Congresswoman Nita M. Lowey</div>
+        <div class="timeline-org">U.S. House of Representatives &nbsp;<span class="location">· Washington, D.C.</span></div>
+        <ul class="timeline-bullets">
+          <li>Supported the House Committee on Appropriations by eliminating legislative obstacles and communicating the committee agenda to NY constituents and congressional staff.</li>
+          <li>Drafted legislative memos and summaries that shortened deliberation and reconciliation timelines for the Congresswoman's office.</li>
+          <li>Handled constituent correspondence on national appropriations and district-specific legislation.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-in fade-in-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2018</div>
+        <div class="timeline-role">Government Affairs Intern</div>
+        <div class="timeline-org">Magna International &nbsp;<span class="location">· Troy, MI</span></div>
+        <ul class="timeline-bullets">
+          <li>Drafted letters to federal, state, and local officials advocating for automotive manufacturing policy positions during NAFTA renegotiations.</li>
+          <li>Participated in weekly leadership discussions with Detroit auto executives on NAFTA, global elections, and job incentive programs in 10+ states.</li>
+          <li>Strengthened Magna's government reputation and contributed to business-friendly policy development at the state level.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-in fade-in-delay-4">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2018 – 2020</div>
+        <div class="timeline-role">Research Assistant</div>
+        <div class="timeline-org">University of Michigan &nbsp;<span class="location">· Ann Arbor, MI</span></div>
+        <ul class="timeline-bullets">
+          <li>Researched World Bank fund usage for public services in the Caucasus region.</li>
+          <li>Analyzed archived conflict incidents between major parties in the Middle East since the late 2000s.</li>
+          <li>Assessed European and African cybersecurity capabilities with a focus on non-governmental entities.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── Skills ────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="skills-layout">
+      <div class="skills-aside fade-in">
+        <div class="section-head">
+          <div class="section-eyebrow">Expertise</div>
+          <h2 class="section-title">Skills &<br><em>Capabilities</em></h2>
+        </div>
+        <p>A broad toolkit built across federal consulting, Capitol Hill, and academic research — combining hard technical competencies with the soft skills required to navigate complex institutions.</p>
+        <div class="lang-list">
+          <div class="lang-item">
+            <span class="lang-name">English</span>
+            <span class="lang-level">Native</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">Spanish</span>
+            <span class="lang-level">Professional</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">Bengali</span>
+            <span class="lang-level">Professional</span>
+          </div>
+        </div>
+      </div>
+      <div class="skills-grid fade-in fade-in-delay-1">
+        <div class="skill-group">
+          <div class="skill-group-title">Project Management & Operations</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Agile / Scrum</span>
+            <span class="skill-pill">JIRA</span>
+            <span class="skill-pill">ServiceNow</span>
+            <span class="skill-pill">Cross-Functional Leadership</span>
+            <span class="skill-pill">Strategic Planning</span>
+            <span class="skill-pill">Calendar Management</span>
+            <span class="skill-pill">Process Workflow Design</span>
+            <span class="skill-pill">Crisis Management</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Government & Regulatory Affairs</div>
+          <div class="skill-pills">
+            <span class="skill-pill">FOIA Requests</span>
+            <span class="skill-pill">Government Investigations</span>
+            <span class="skill-pill">Legislative Drafting</span>
+            <span class="skill-pill">Appropriations</span>
+            <span class="skill-pill">Regulatory Compliance</span>
+            <span class="skill-pill">Grant Writing</span>
+            <span class="skill-pill">Memo Writing</span>
+            <span class="skill-pill">Constituent Affairs</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Communications & Stakeholder Engagement</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Stakeholder Engagement</span>
+            <span class="skill-pill">Internal Communications</span>
+            <span class="skill-pill">Listserv Management</span>
+            <span class="skill-pill">Slack</span>
+            <span class="skill-pill">Google Suite</span>
+            <span class="skill-pill">Microsoft 365</span>
+            <span class="skill-pill">Newsletter Publishing</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-title">Research & Analysis</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Policy Research</span>
+            <span class="skill-pill">Statistical Modeling</span>
+            <span class="skill-pill">R</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">International Affairs</span>
+            <span class="skill-pill">Cybersecurity Analysis</span>
+            <span class="skill-pill">Coalition Building</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Education ─────────────────────────────────────────────── -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="section-head fade-in">
+      <div class="section-eyebrow">Academic Background</div>
+      <h2 class="section-title">Education &<br><em>Honors</em></h2>
+    </div>
+    <div class="edu-card fade-in">
+      <div>
+        <div class="edu-school">University of Michigan, Ann Arbor</div>
+        <div class="edu-degree">Bachelor of Arts, Political Science &nbsp;·&nbsp; College of Literature, Science & the Arts &nbsp;·&nbsp; May 2020</div>
+        <div class="edu-honors">
+          <span class="honor-badge">★ University Honors — 6x Recipient</span>
+          <span class="honor-badge">★ James B. Angell Scholar</span>
+        </div>
+        <div class="edu-skills" style="margin-top:1rem;">
+          <span class="edu-skill">State & Local Government Policy</span>
+          <span class="edu-skill">Policy Research</span>
+          <span class="edu-skill">Project Financials & Scoping</span>
+          <span class="edu-skill">Cross-stream Collaboration</span>
+          <span class="edu-skill">Coalition Building</span>
+          <span class="edu-skill">Stakeholder Engagement</span>
+          <span class="edu-skill">R · Python · Statistical Modeling</span>
+          <span class="edu-skill">Adobe · Microsoft 365</span>
+        </div>
+      </div>
+      <div class="edu-period">Ann Arbor, MI<br>2016 – 2020</div>
+    </div>
+    <div class="activities fade-in">
+      <div class="activity-item">
+        <div class="activity-icon">🏛️</div>
+        <div>
+          <div class="activity-name">The Roosevelt Institute</div>
+          <div class="activity-role">Member — Policy & Student Government</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon">🗳️</div>
+        <div>
+          <div class="activity-name">Central Student Government</div>
+          <div class="activity-role">Funding Commission (SOFC)</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon">🏈</div>
+        <div>
+          <div class="activity-name">Michigan Wolverines Fan</div>
+          <div class="activity-role">Go Blue! · NY & MI Sports</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Contact ───────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="fade-in">
+      <h2 class="contact-title">Let's Work<br><em>Together</em></h2>
+      <p class="contact-sub">Open to consulting engagements, policy roles, and strategic project management opportunities in the public, private, and nonprofit sectors.</p>
+      <div class="contact-links">
+        <a href="mailto:Rahil_Bagchi@Outlook.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+          Rahil_Bagchi@Outlook.com
+        </a>
+        <a href="tel:9146590027" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.72 3.48 2 2 0 0 1 3.71 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (914) 659-0027
+        </a>
+        <a href="https://www.linkedin.com/in/rahil-bagchi" target="_blank" rel="noopener" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn Profile
+        </a>
+        <a href="#" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Download Resume
+        </a>
+      </div>
+      <div class="contact-available">Available for New Opportunities</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-copy">© 2026 Rahil Bagchi &nbsp;·&nbsp; Washington, D.C.</div>
+  <div class="footer-links">
+    <a href="#hero">Top</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.linkedin.com/in/rahil-bagchi" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<!-- ─── Scripts ───────────────────────────────────────────────── -->
+<script>
+  // Navbar scroll behavior
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Hamburger (mobile nav toggle)
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  ham.addEventListener('click', () => {
+    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '70px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = 'rgba(10,18,28,0.97)';
+    navLinks.style.padding = '1.5rem 5%';
+    navLinks.style.gap = '1.25rem';
+  });
+
+  // Active nav link highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navAnchors.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+    });
+  });
+
+  // Smooth hero stat counter
+  function animateCount(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1600;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { el.innerHTML = target + '<span>' + suffix + '</span>'; clearInterval(timer); return; }
+      el.innerHTML = Math.floor(start) + '<span>' + suffix + '</span>';
+    }, 16);
+  }
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.stat-num').forEach(el => {
+          const text = el.textContent;
+          const num = parseInt(text);
+          const suffix = text.replace(/[0-9]/g, '');
+          animateCount(el, num, suffix);
+        });
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsEl = document.querySelector('.hero-stats');
+  if (statsEl) statsObserver.observe(statsEl);
+</script>
+</body>
+</html>
